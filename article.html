@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020704">
+<meta name="author" content="Toper Cruz">
+<meta name="robots" content="index,follow">
+<title>Article | please2meechoo</title>
+<style>
+:root{--bg:#020704;--panel:#07130b;--line:#174326;--cyan:#39ff75;--text:#dcffe5;--muted:#83a991}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#092512 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+a{color:var(--cyan);text-decoration:none}a:hover{text-shadow:0 0 12px #39ff75}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#020704e8;padding:18px 0}
+.brand{font-weight:900;letter-spacing:3px;color:var(--text)}
+.brand b,.eyebrow{color:var(--cyan)}
+main{padding:34px 0 70px}
+.back{display:inline-block;border:1px solid #28643a;background:#07180c;padding:9px 13px;margin-bottom:25px}
+.article{background:linear-gradient(145deg,#08170d,#040a06);border:1px solid var(--line);padding:clamp(18px,4vw,36px);border-radius:5px;box-shadow:0 0 28px #39ff7510}
+.eyebrow{font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.15;margin:12px 0}
+.date,.status{color:var(--muted);font-size:13px}
+#articleImage{display:none;width:100%;max-height:520px;object-fit:contain;margin:22px 0;border:1px solid var(--line);background:#020704}
+#articleContent{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:24px;color:var(--text);font-size:16px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">◆ please2meechoo</a></div></header>
+<main class="wrap">
+<a class="back" href="index.html#articles">← BACK TO ARTICLES</a>
+<article class="article" aria-live="polite">
+<div class="eyebrow">// TRANSMISSION</div>
+<p id="articleStatus" class="status">Loading article from database…</p>
+<h1 id="articleTitle">Loading…</h1>
+<p id="articleDate" class="date"></p>
+<img id="articleImage" alt="">
+<div id="articleContent"></div>
+</article>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Toper Cruz. All rights reserved.</div></footer>
+<script>
+(async()=>{
+ const status=document.getElementById('articleStatus');
+ document.getElementById('year').textContent=new Date().getFullYear();
+ const id=new URLSearchParams(window.location.search).get('id');
+ if(!id){status.textContent='No article was selected. Return to the articles list.';document.getElementById('articleTitle').textContent='Article not found';return;}
+ try{
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY||window.SUPABASE_URL.includes('PASTE_')||window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_'))throw new Error('The database connection is not configured.');
+  const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await client.from('articles').select('id,title,content,image_url,published,created_at').eq('id',id).eq('published',true).single();
+  if(error)throw error;
+  if(!data)throw new Error('This article is unavailable or is not published.');
+  const title=data.title||'Untitled article';
+  document.getElementById('articleTitle').textContent=title;
+  document.title=title+' | please2meechoo';
+  document.getElementById('articleContent').textContent=data.content||'';
+  if(data.created_at)document.getElementById('articleDate').textContent=new Date(data.created_at).toLocaleDateString();
+  if(data.image_url){const img=document.getElementById('articleImage');img.src=data.image_url;img.alt=title;img.style.display='block';}
+  status.textContent='● ARTICLE LOADED';
+ }catch(error){
+  console.error('Article page error:',error);
+  document.getElementById('articleTitle').textContent='Article unavailable';
+  status.textContent=error.message||'Could not load this article. Return to the articles list.';
+  document.getElementById('articleContent').textContent='The article could not be retrieved. It may have been unpublished or the database permissions may need checking.';
+ }
+})();
+</script>
+</body>
+</html>
