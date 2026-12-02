@@ -24,9 +24,10 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}.tag{d
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas><div class="gridbg" aria-hidden="true"></div><div class="scanlines" aria-hidden="true"></div>
-<header><div class="wrap nav"><div class="brand"><b>◆</b> please2meechoo.com</div><nav><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a><button class="btn" onclick="openCart()">Cart <span id="cartCount">0</span></button><button class="btn" onclick="openModal('loginModal')">Sign in</button></nav></div></header>
+<header><div class="wrap nav"><div class="brand"><b>◆</b> please2meechoo.com</div><nav><a href="#projects">Projects</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a><button class="btn" onclick="openCart()">Cart <span id="cartCount">0</span></button><button class="btn" onclick="openModal('loginModal')">Sign in</button></nav></div></header>
 <main class="wrap">
 <div class="hero"><div><div class="eyebrow">[ SYSTEM ACCESS GRANTED ]</div><h1>WELCOME TO<br><span class="gradient">THE GRID.</span></h1><p>Cybersecurity, ethical pentesting, cyberdecks, ESP32 projects, Linux labs, hardware experiments, and open-source technology. Explore the tools and builds powering the next wave.</p><a class="btn primary" href="#products">ACCESS THE GEAR ↗</a> <span class="tag">● SYSTEM ONLINE</span></div><div class="hero-art"><div class="orb">N</div></div></div>
+<section id="projects"><div class="section-head"><div><div class="eyebrow">// LIVE FROM THE DATABASE</div><h2>Latest projects</h2></div><span class="muted" id="projectStatus">Connecting to project database…</span></div><div class="grid" id="projectGrid"><p class="muted">Loading published projects…</p></div></section>
 <section id="products"><div class="section-head"><div><div class="eyebrow">// FIELD GEAR & PROJECTS</div><h2>Featured tech</h2></div><span class="muted">Sample listings · customize your catalog</span></div><div class="grid" id="productGrid"></div></section>
 <section id="about"><div class="two"><div class="panel"><div class="eyebrow">// ABOUT THE PLATFORM</div><h2>Explore. Build. Secure.</h2><p class="muted">A hub for cybersecurity learning, ethical penetration testing, cyberdeck builds, ESP32 and ESP8266 experiments, Linux, networking, hardware hacking, programming, and maker projects.</p></div><div class="panel"><div class="eyebrow">// OPERATOR CONSOLE</div><h2>Project control center</h2><p class="muted">A starter dashboard concept for managing articles, project listings, gear, and community updates. Secure admin access requires a server-side backend.</p><button class="btn" onclick="openModal('adminModal')">Preview admin panel</button></div></div></section>
 <section id="contact"><div class="section-head"><div><div class="eyebrow">// OPEN A CHANNEL</div><h2>Contact the operator</h2></div><span class="tag">● CHANNELS AVAILABLE</span></div><div class="two"><div class="panel"><div class="eyebrow">[ DIRECT CONTACT ]</div><h3>Reach out directly</h3><p class="muted">For project questions, collaborations, tech discussions, or website inquiries, send an email or find the project on GitHub.</p><div style="display:grid;gap:12px;margin-top:18px"><a class="btn primary" href="mailto:please2meechoo@protonmail.com?subject=Website%20inquiry"><span aria-hidden="true">✉</span> EMAIL: please2meechoo@protonmail.com</a><a class="btn" href="https://github.com/please2meechoo" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span> GITHUB: github.com/please2meechoo ↗</a></div><p class="muted" style="font-size:12px;margin-top:16px">No Facebook or Telegram contact link has been added.</p></div><div class="panel"><div class="eyebrow">[ SEND A TRANSMISSION ]</div><h3>Message form</h3><form id="contactForm"><label for="contactName">Your name</label><input id="contactName" class="field" required placeholder="Name"><label for="contactEmail">Your email</label><input id="contactEmail" class="field" type="email" required placeholder="you@example.com"><label for="contactMessage">Message</label><textarea id="contactMessage" class="field" rows="4" required placeholder="Type your message..."></textarea><button class="btn primary" type="submit">TRANSMIT MESSAGE ↗</button><p class="muted" id="contactStatus" aria-live="polite"></p></form></div></div></section>
@@ -49,6 +50,34 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}.tag{d
  resize(); if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
  window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)draw();},{passive:true});
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+async function loadPublishedProjects(){
+ const grid=document.getElementById('projectGrid');
+ const status=document.getElementById('projectStatus');
+ try{
+  if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY || window.SUPABASE_URL.includes('PASTE_') || window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) throw new Error('Supabase configuration is missing.');
+  const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await client.from('projects').select('id,title,description,image_url,project_url,created_at').eq('published',true).order('created_at',{ascending:false});
+  if(error) throw error;
+  if(!data || data.length===0){grid.innerHTML='<p class="muted">No published projects yet. Publish a project from your admin dashboard and it will appear here.</p>';status.textContent='● DATABASE CONNECTED';return;}
+  grid.replaceChildren();
+  data.forEach(project=>{
+   const card=document.createElement('article');card.className='product';
+   if(project.image_url){const img=document.createElement('img');img.src=project.image_url;img.alt=project.title||'Project image';img.loading='lazy';img.style='width:100%;height:155px;object-fit:cover;background:#061009';card.appendChild(img);}
+   else {const art=document.createElement('div');art.className='product-art';art.textContent='⌘';card.appendChild(art);}
+   const body=document.createElement('div');body.className='product-body';
+   const title=document.createElement('h3');title.textContent=project.title||'Untitled project';body.appendChild(title);
+   const desc=document.createElement('p');desc.className='muted';desc.textContent=project.description||'';body.appendChild(desc);
+   if(project.project_url){const link=document.createElement('a');link.className='btn primary';link.href=project.project_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='VIEW PROJECT ↗';body.appendChild(link);}
+   card.appendChild(body);grid.appendChild(card);
+  });
+  status.textContent='● DATABASE CONNECTED';
+ }catch(err){console.error('Project loading error:',err);grid.innerHTML='<p class="muted">Projects could not be loaded. Check the Supabase URL/key, project table permissions, and browser console.</p>';status.textContent='● CONNECTION ERROR';}
+}
+document.addEventListener('DOMContentLoaded',loadPublishedProjects);
 </script>
 <script>
 const products=[
