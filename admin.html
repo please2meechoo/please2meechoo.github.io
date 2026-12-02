@@ -33,16 +33,16 @@ small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid
 <button id="loginBtn">Sign in</button><div id="loginStatus" class="status" aria-live="polite">Enter your password to continue.</div>
 </section>
 <section id="app">
-<div class="row"><div><h1>Control <span class="green">center</span></h1><p class="muted">Manage projects, gadgets and articles.</p></div><button class="secondary" id="logoutBtn">Sign out</button></div>
+<div class="row"><div><h1>Control <span class="green">center</span></h1><p class="muted">Manage projects, gadgets, articles, orders, and visitor messages.</p></div><button class="secondary" id="logoutBtn">Sign out</button></div>
 <div class="panel"><div class="tabs">
-<button class="active" data-kind="projects">Projects</button><button data-kind="gadgets">Gadgets for sale</button><button data-kind="articles">Articles</button>
+<button class="active" data-kind="projects">Projects</button><button data-kind="gadgets">Gadgets for sale</button><button data-kind="articles">Articles</button><button data-kind="orders">Orders</button><button data-kind="contact_messages">Messages</button>
 </div><div id="status" class="status">Connected. Choose a section.</div></div>
 <div class="panel"><h2 id="formTitle">Add project</h2><form id="contentForm">
 <input type="hidden" id="recordId">
 <label>Title</label><input id="title" required maxlength="160">
 <label>Description / content</label><textarea id="description" rows="5"></textarea>
 <div id="priceWrap" class="hidden"><label>Price (PHP)</label><input id="price" type="number" min="0" step="0.01"></div>
-<label>Image URL (optional; image upload will be added later)</label><input id="image" type="url" placeholder="https://...">
+<label>Image URL (optional)</label><input id="image" type="url" placeholder="https://..."><label>Or upload an image (max 5 MB)</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
 <div id="projectUrlWrap"><label>Project link (optional)</label><input id="projectUrl" type="url" placeholder="https://..."></div>
 <label><input id="published" type="checkbox" style="width:auto;margin-right:8px"> Published / visible to visitors</label>
 <div><button type="submit" id="saveBtn">Save item</button><button type="button" class="secondary" id="clearBtn">Clear form</button></div>
@@ -55,7 +55,7 @@ small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid
  const $=id=>document.getElementById(id);
  const login=$('login'), app=$('app');
  let client=null, kind='projects', records=[];
- const names={projects:'Projects',gadgets:'Gadgets for sale',articles:'Articles'};
+ const names={projects:'Projects',gadgets:'Gadgets for sale',articles:'Articles',orders:'Orders',contact_messages:'Visitor messages'};
  function message(id,text){$(id).textContent=text}
  function readyConfig(){
    if(!window.supabase?.createClient) throw new Error('Supabase library did not load. Check your internet connection.');
@@ -82,6 +82,16 @@ small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid
  }
  function render(){
    $('listTitle').textContent='Your '+names[kind].toLowerCase();
+   if(kind==='orders' || kind==='contact_messages'){
+     const safe=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+     $('records').innerHTML=records.map(r=>{
+       if(kind==='orders') return `<article class="item"><h3>${safe(r.customer_name)} · ₱${Number(r.total||0).toLocaleString('en-PH')}</h3><small>${safe(r.status)} · ${safe(r.created_at)}</small><p>Email: ${safe(r.customer_email)}</p><p>Address: ${safe(r.delivery_address)}</p><p>GCash reference: <b>${safe(r.gcash_reference)}</b></p><p>Items: ${safe(JSON.stringify(r.items||[]))}</p>${r.status==='pending_verification'?`<button class="secondary" data-paid="${r.id}">Mark verified / paid</button>`:''}<button class="danger" data-delete="${r.id}">Delete</button></article>`;
+       return `<article class="item"><h3>${safe(r.name)}</h3><small>${safe(r.email)} · ${safe(r.created_at)}</small><p>${safe(r.message)}</p><button class="danger" data-delete="${r.id}">Delete</button></article>`;
+     }).join('')||'<p class="muted">Nothing here yet.</p>';
+     $('records').querySelectorAll('[data-paid]').forEach(b=>b.onclick=()=>markPaid(b.dataset.paid));
+     $('records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete));
+     return;
+   }
    $('records').innerHTML=records.map(r=>{
      const desc=(r.description||r.content||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
      const title=(r.title||'Untitled').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -93,12 +103,14 @@ small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid
  }
  function setKind(next){
    kind=next;document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
+   const readOnly=['orders','contact_messages'].includes(kind);
+   $('contentForm').classList.toggle('hidden',readOnly);
    $('priceWrap').classList.toggle('hidden',kind!=='gadgets');
    $('projectUrlWrap').classList.toggle('hidden',kind!=='projects');
    clearForm();loadRecords();
  }
  function clearForm(){
-   $('contentForm').reset();$('recordId').value='';$('formTitle').textContent='Add '+names[kind].replace(/s$/,'').toLowerCase();
+   $('contentForm').reset();$('recordId').value='';$('imageFile').value='';$('formTitle').textContent='Add '+names[kind].replace(/s$/,'').toLowerCase();
    $('saveBtn').textContent='Save item';
  }
  function editRecord(id){
@@ -111,7 +123,20 @@ small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid
  }
  async function saveRecord(e){
    e.preventDefault();
-   const payload={title:$('title').value.trim(),image_url:$('image').value.trim()||null,published:$('published').checked};
+   if(['orders','contact_messages'].includes(kind))return;
+   let imageUrl=$('image').value.trim()||null;
+   const file=$('imageFile').files[0];
+   if(file){
+     if(!file.type.startsWith('image/')){message('status','Choose a valid image file.');return;}
+     if(file.size>5*1024*1024){message('status','Image must be 5 MB or smaller.');return;}
+     message('status','Uploading image…');
+     const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+     const path=kind+'/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+     const {error:uploadError}=await client.storage.from('site-media').upload(path,file,{upsert:false,contentType:file.type});
+     if(uploadError){message('status','Image upload failed: '+uploadError.message+' Check that the setup SQL was run.');return;}
+     imageUrl=client.storage.from('site-media').getPublicUrl(path).data.publicUrl;
+   }
+   const payload={title:$('title').value.trim(),image_url:imageUrl,published:$('published').checked};
    if(kind==='articles')payload.content=$('description').value;
    else payload.description=$('description').value;
    if(kind==='gadgets')payload.price=Number($('price').value||0);
@@ -121,6 +146,12 @@ small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid
    const {error}=await query;
    if(error){message('status','Save failed: '+error.message);return;}
    clearForm();message('status','Saved successfully.');loadRecords();
+ }
+ async function markPaid(id){
+   if(!confirm('Only continue after checking the GCash transfer in your GCash app. Mark this order as paid?'))return;
+   const {error}=await client.from('orders').update({status:'paid_verified'}).eq('id',id);
+   if(error){message('status','Update failed: '+error.message);return;}
+   message('status','Order marked as verified / paid.');loadRecords();
  }
  async function deleteRecord(id){
    if(!confirm('Delete this entry permanently?'))return;
