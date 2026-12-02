@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020704">
+<title>Admin Console | please2meechoo</title>
+<style>
+:root{--bg:#020704;--panel:#07130b;--line:#174326;--green:#39ff75;--text:#dcffe5;--muted:#83a991}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#092512,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 ui-monospace,Consolas,monospace}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px}header{border-bottom:1px solid var(--line);background:#020704e8}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(24px,5vw,38px)}.green{color:var(--green)}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#08170d,#040a06);border:1px solid var(--line);padding:18px;border-radius:6px;margin:16px 0}
+input,textarea,select,button{font:inherit}input,textarea,select{width:100%;background:#020905;border:1px solid #1b4d2a;color:var(--text);padding:12px;margin:6px 0 14px;border-radius:4px}
+label{font-size:13px;color:var(--muted)}button{background:#0b2914;border:1px solid var(--green);color:#aaffbd;padding:10px 14px;border-radius:4px;cursor:pointer;margin:4px 4px 4px 0}
+button.secondary{border-color:#28643a;color:var(--text);background:#07180c}button.danger{border-color:#a44;color:#ffbaba}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button.active{background:#164323}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.item{border:1px solid var(--line);padding:12px;border-radius:4px;background:#030b05}.item h3{margin:0 0 8px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+small{color:var(--muted)}#app{display:none}.status{padding:10px;border:1px solid var(--line);margin:10px 0;white-space:pre-wrap}.hidden{display:none!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+</head>
+<body>
+<header><div class="wrap row"><div><div class="green">◆ PLEASE2MEECHOO</div><small>PRIVATE ADMIN CONSOLE</small></div><a class="muted" href="./index.html">View public website ↗</a></div></header>
+<main class="wrap">
+<section id="login" class="panel">
+<h1>Administrator <span class="green">login</span></h1>
+<p class="muted">Sign in with the administrator account you created in Supabase. Public registration is not provided here.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" value="please2meechoo@protonmail.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your Supabase account password">
+<button id="loginBtn">Sign in</button><div id="loginStatus" class="status" aria-live="polite">Enter your password to continue.</div>
+</section>
+<section id="app">
+<div class="row"><div><h1>Control <span class="green">center</span></h1><p class="muted">Manage projects, gadgets and articles.</p></div><button class="secondary" id="logoutBtn">Sign out</button></div>
+<div class="panel"><div class="tabs">
+<button class="active" data-kind="projects">Projects</button><button data-kind="gadgets">Gadgets for sale</button><button data-kind="articles">Articles</button>
+</div><div id="status" class="status">Connected. Choose a section.</div></div>
+<div class="panel"><h2 id="formTitle">Add project</h2><form id="contentForm">
+<input type="hidden" id="recordId">
+<label>Title</label><input id="title" required maxlength="160">
+<label>Description / content</label><textarea id="description" rows="5"></textarea>
+<div id="priceWrap" class="hidden"><label>Price (PHP)</label><input id="price" type="number" min="0" step="0.01"></div>
+<label>Image URL (optional; image upload will be added later)</label><input id="image" type="url" placeholder="https://...">
+<div id="projectUrlWrap"><label>Project link (optional)</label><input id="projectUrl" type="url" placeholder="https://..."></div>
+<label><input id="published" type="checkbox" style="width:auto;margin-right:8px"> Published / visible to visitors</label>
+<div><button type="submit" id="saveBtn">Save item</button><button type="button" class="secondary" id="clearBtn">Clear form</button></div>
+</form></div>
+<div class="panel"><div class="row"><h2 id="listTitle">Your projects</h2><button class="secondary" id="refreshBtn">Refresh list</button></div><div id="records" class="grid"></div></div>
+</section>
+</main>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const login=$('login'), app=$('app');
+ let client=null, kind='projects', records=[];
+ const names={projects:'Projects',gadgets:'Gadgets for sale',articles:'Articles'};
+ function message(id,text){$(id).textContent=text}
+ function readyConfig(){
+   if(!window.supabase?.createClient) throw new Error('Supabase library did not load. Check your internet connection.');
+   if(!window.SUPABASE_URL || window.SUPABASE_URL.includes('PASTE_') || !window.SUPABASE_PUBLISHABLE_KEY || window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_'))
+     throw new Error('First edit supabase-config.js and add your Project URL and Publishable key.');
+   client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ }
+ function showApp(){login.style.display='none';app.style.display='block';loadRecords();}
+ function showLogin(){app.style.display='none';login.style.display='block';}
+ async function signIn(){
+   try{readyConfig();message('loginStatus','Signing in…');
+     const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+     if(error) throw error;
+     if(!data.user) throw new Error('No user returned.');
+     showApp();
+   }catch(e){message('loginStatus','Sign-in failed: '+e.message);}
+ }
+ async function loadRecords(){
+   message('status','Loading '+names[kind].toLowerCase()+'…');
+   const {data,error}=await client.from(kind).select('*').order('created_at',{ascending:false});
+   if(error){message('status','Could not load records: '+error.message);$('records').innerHTML='';return;}
+   records=data||[];render();
+   message('status',records.length+' record(s) loaded. Drafts are visible here; visitors only see published records.');
+ }
+ function render(){
+   $('listTitle').textContent='Your '+names[kind].toLowerCase();
+   $('records').innerHTML=records.map(r=>{
+     const desc=(r.description||r.content||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+     const title=(r.title||'Untitled').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+     const price=kind==='gadgets'?' · ₱'+Number(r.price||0).toLocaleString('en-PH'):'';
+     return `<article class="item"><h3>${title}</h3><small>${r.published?'PUBLISHED':'DRAFT'}${price}</small><p>${desc.slice(0,180)}</p><button class="secondary" data-edit="${r.id}">Edit</button><button class="danger" data-delete="${r.id}">Delete</button></article>`;
+   }).join('')||'<p class="muted">No entries yet. Use the form above to add your first one.</p>';
+   $('records').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(b.dataset.edit));
+   $('records').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete));
+ }
+ function setKind(next){
+   kind=next;document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));
+   $('priceWrap').classList.toggle('hidden',kind!=='gadgets');
+   $('projectUrlWrap').classList.toggle('hidden',kind!=='projects');
+   clearForm();loadRecords();
+ }
+ function clearForm(){
+   $('contentForm').reset();$('recordId').value='';$('formTitle').textContent='Add '+names[kind].replace(/s$/,'').toLowerCase();
+   $('saveBtn').textContent='Save item';
+ }
+ function editRecord(id){
+   const r=records.find(x=>String(x.id)===String(id));if(!r)return;
+   $('recordId').value=r.id;$('title').value=r.title||'';
+   $('description').value=r.description||r.content||'';$('price').value=r.price??'';
+   $('image').value=r.image_url||'';$('projectUrl').value=r.project_url||'';
+   $('published').checked=!!r.published;$('formTitle').textContent='Edit '+names[kind].toLowerCase();
+   $('saveBtn').textContent='Update item';window.scrollTo({top:0,behavior:'smooth'});
+ }
+ async function saveRecord(e){
+   e.preventDefault();
+   const payload={title:$('title').value.trim(),image_url:$('image').value.trim()||null,published:$('published').checked};
+   if(kind==='articles')payload.content=$('description').value;
+   else payload.description=$('description').value;
+   if(kind==='gadgets')payload.price=Number($('price').value||0);
+   if(kind==='projects')payload.project_url=$('projectUrl').value.trim()||null;
+   const id=$('recordId').value;
+   const query=id?client.from(kind).update(payload).eq('id',id):client.from(kind).insert(payload);
+   const {error}=await query;
+   if(error){message('status','Save failed: '+error.message);return;}
+   clearForm();message('status','Saved successfully.');loadRecords();
+ }
+ async function deleteRecord(id){
+   if(!confirm('Delete this entry permanently?'))return;
+   const {error}=await client.from(kind).delete().eq('id',id);
+   if(error){message('status','Delete failed: '+error.message);return;}
+   message('status','Deleted.');loadRecords();
+ }
+ $('loginBtn').onclick=signIn;$('contentForm').onsubmit=saveRecord;
+ $('clearBtn').onclick=clearForm;$('refreshBtn').onclick=loadRecords;
+ $('logoutBtn').onclick=async()=>{await client.auth.signOut();showLogin();message('loginStatus','Signed out.');};
+ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
+ try{readyConfig();client.auth.getSession().then(({data})=>{if(data.session)showApp();});}catch(e){message('loginStatus',e.message);}
+})();
+</script>
+</body></html>
