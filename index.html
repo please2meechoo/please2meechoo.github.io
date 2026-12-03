@@ -15,7 +15,7 @@ header{position:sticky;top:0;z-index:5;background:#020704e8;backdrop-filter:blur
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.brand b{color:var(--cyan)}nav{display:flex;gap:20px;align-items:center}a{color:var(--muted);text-decoration:none}a:hover{color:var(--cyan);text-shadow:0 0 12px #39ff75}
 .btn{border:1px solid #28643a;background:#07180c;color:var(--text);padding:10px 15px;border-radius:4px;transition:.2s}.btn.primary{background:#0b2914;border:1px solid #39ff75;color:#aaffbd;box-shadow:0 0 18px #39ff7522;text-transform:uppercase;letter-spacing:1px}.btn:hover{filter:brightness(1.2)}
 .hero{padding:76px 0 55px;display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:center}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:16px 0;text-shadow:0 0 28px #39ff7533;letter-spacing:-2px}.hero h1:after{content:"_";color:var(--cyan);animation:blink 1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}.gradient{color:var(--cyan);text-shadow:0 0 24px #39ff7566}.hero p{color:var(--muted);max-width:590px;font-size:17px}.hero-art{min-height:270px;border:1px solid #28643a;border-radius:5px;background:linear-gradient(145deg,#07180c,#020704 60%,#0b2412);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 60px #25dfff12}.orb{width:170px;height:170px;border-radius:50%;border:1px solid #39ff75;box-shadow:0 0 35px #39ff7566,inset 0 0 35px #39ff7533;display:grid;place-items:center;color:var(--cyan);font-size:42px;animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 55px #39ff7599,inset 0 0 45px #39ff7555;transform:scale(1.035)}}.orb:after{content:"";position:absolute;width:240px;height:240px;border:1px dashed #39ff7588;border-radius:50%;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-section{padding:30px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{font-size:27px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product,.panel{background:linear-gradient(145deg,#08170d,#040a06);border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 0 22px #39ff7508;transition:transform .2s,border-color .2s,box-shadow .2s}.product:hover,.panel:hover{transform:translateY(-3px);border-color:#39ff75;box-shadow:0 0 25px #39ff751c}.article-card-link{display:block;color:inherit;text-decoration:none}.article-card-link:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.article-card-link .tag{margin-top:8px}.product-art{height:155px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#123d20,#061009 65%);font-size:45px;color:var(--cyan);text-shadow:0 0 22px #39ff75}.product-body{padding:17px}.product h3{margin:0 0 5px}.price{font-weight:800;color:var(--green);font-size:18px}.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+section{padding:30px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{font-size:27px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product,.panel{background:linear-gradient(145deg,#08170d,#040a06);border:1px solid var(--line);border-radius:5px;overflow:hidden;box-shadow:0 0 22px #39ff7508;transition:transform .2s,border-color .2s,box-shadow .2s}.product:hover,.panel:hover{transform:translateY(-3px);border-color:#39ff75;box-shadow:0 0 25px #39ff751c}.detail-card{cursor:pointer}.detail-card:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.article-card-link{display:block;color:inherit;text-decoration:none}.article-card-link:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.article-card-link .tag{margin-top:8px}.product-art{height:155px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#123d20,#061009 65%);font-size:45px;color:var(--cyan);text-shadow:0 0 22px #39ff75}.product-body{padding:17px}.product h3{margin:0 0 5px}.price{font-weight:800;color:var(--green);font-size:18px}.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
 .panel{padding:22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{width:100%;background:#020905;border:1px solid #1b4d2a;color:var(--text);padding:12px;border-radius:3px;margin:6px 0 13px}.field:focus{outline:1px solid var(--cyan)}label{font-size:13px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}.tag{display:inline-block;border:1px solid #28643a;color:var(--cyan);border-radius:2px;padding:4px 9px;font-size:11px;box-shadow:0 0 14px #39ff751c}
 #cartDrawer{position:fixed;right:0;top:0;height:100dvh;width:min(390px,100%);z-index:10;background:#030b05;border-left:1px solid var(--line);padding:22px;transform:translateX(105%);transition:.25s;box-shadow:-20px 0 60px #0008}#cartDrawer.open{transform:none}.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;gap:10px}
@@ -41,16 +41,14 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}.tag{d
 <div class="modal" id="checkoutModal"><div class="panel" style="width:min(460px,100%);max-height:92vh;overflow:auto"><button class="btn" style="float:right" onclick="closeModal('checkoutModal')">✕</button><div class="eyebrow">[ GCASH CHECKOUT ]</div><h2>Pay using GCash</h2><p class="muted">Send your payment to this GCash number:</p><p style="font-size:28px;font-weight:900;letter-spacing:1px;color:var(--cyan)">09183588818</p><p class="muted">After payment, enter the GCash reference number from your receipt. Orders are verified manually before confirmation.</p><form id="orderForm"><label for="orderName">Your name</label><input class="field" id="orderName" required maxlength="120"><label for="orderEmail">Email address</label><input class="field" id="orderEmail" type="email" required maxlength="200"><label for="orderAddress">Delivery address</label><textarea class="field" id="orderAddress" rows="3" required maxlength="600"></textarea><label for="gcashReference">GCash reference number</label><input class="field" id="gcashReference" required maxlength="80" placeholder="Enter reference number"><p class="muted" id="orderTotal"></p><button class="btn primary" type="submit" style="width:100%">SUBMIT ORDER</button><p class="muted" id="orderStatus" aria-live="polite"></p></form></div></div>
 <div class="chat"><div class="chatbox" id="chatbox"><div class="chathead">ROOT@PLEASE2MEECHOO:~ AI DEMO <button style="float:right;background:none;border:0;color:white" onclick="toggleChat()">✕</button></div><div class="messages" id="messages"><div class="msg">Terminal assistant online. Ask about cyberdecks, ESP32, Linux, or ethical security learning.</div></div><div class="chatinput"><input class="field" id="chatText" placeholder="Type a message…" style="margin:0"><button class="btn primary" onclick="sendChat()">Send</button></div></div><button class="btn primary" onclick="toggleChat()">⌁ OPEN AI TERMINAL</button></div>
 <script>
-// Lightweight Matrix-style background. Respects reduced-motion settings.
 (()=>{
- const canvas=document.getElementById('matrix'); if(!canvas) return;
- const ctx=canvas.getContext('2d'); if(!ctx) return;
- const chars='アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
- let w=0,h=0,cols=0,drops=[]; const font=14;
+ const canvas=document.getElementById('matrix');if(!canvas)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const chars='アイウエオカキクケコサシスセソ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ let w=0,h=0,cols=0,drops=[];const font=14;
  function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(w/font);drops=Array.from({length:cols},()=>Math.random()*-(h/font));}
- let raf=0;
- function draw(){ctx.fillStyle='rgba(2,7,4,0.10)';ctx.fillRect(0,0,w,h);ctx.font=font+'px monospace';ctx.fillStyle='#39ff75';for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(ch,i*font,drops[i]*font);if(drops[i]*font>h&&Math.random()>.975)drops[i]=0;drops[i]+=.55;}raf=requestAnimationFrame(draw);}
- resize(); if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+ let raf=0;function draw(){ctx.fillStyle='rgba(2,7,4,0.10)';ctx.fillRect(0,0,w,h);ctx.font=font+'px monospace';ctx.fillStyle='#39ff75';for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(ch,i*font,drops[i]*font);if(drops[i]*font>h&&Math.random()>.975)drops[i]=0;drops[i]+=.55;}raf=requestAnimationFrame(draw);}
+ resize();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)draw();
  window.addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)draw();},{passive:true});
 })();
 </script>
@@ -58,23 +56,24 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}.tag{d
 <script src="supabase-config.js"></script>
 <script>
 async function loadPublishedProjects(){
- const grid=document.getElementById('projectGrid');
- const status=document.getElementById('projectStatus');
+ const grid=document.getElementById('projectGrid'),status=document.getElementById('projectStatus');
  try{
-  if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY || window.SUPABASE_URL.includes('PASTE_') || window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) throw new Error('Supabase configuration is missing.');
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY||window.SUPABASE_URL.includes('PASTE_')||window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_'))throw new Error('Supabase configuration is missing.');
   const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
   const {data,error}=await client.from('projects').select('id,title,description,image_url,project_url,created_at').eq('published',true).order('created_at',{ascending:false});
-  if(error) throw error;
-  if(!data || data.length===0){grid.innerHTML='<p class="muted">No published projects yet. Publish a project from your admin dashboard and it will appear here.</p>';status.textContent='● DATABASE CONNECTED';return;}
+  if(error)throw error;
+  if(!data||data.length===0){grid.innerHTML='<p class="muted">No published projects yet. Publish a project from your admin dashboard and it will appear here.</p>';status.textContent='● DATABASE CONNECTED';return;}
   grid.replaceChildren();
   data.forEach(project=>{
-   const card=document.createElement('article');card.className='product';
+   const card=document.createElement('article');card.className='product detail-card';card.tabIndex=0;card.setAttribute('role','link');card.setAttribute('aria-label','Open project: '+(project.title||'Untitled project'));
+   const openProject=()=>{window.location.href='project-detail.html?id='+encodeURIComponent(project.id);};
+   card.addEventListener('click',openProject);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject();}});
    if(project.image_url){const img=document.createElement('img');img.src=project.image_url;img.alt=project.title||'Project image';img.loading='lazy';img.style='width:100%;height:155px;object-fit:cover;background:#061009';card.appendChild(img);}
-   else {const art=document.createElement('div');art.className='product-art';art.textContent='⌘';card.appendChild(art);}
+   else{const art=document.createElement('div');art.className='product-art';art.textContent='⌘';card.appendChild(art);}
    const body=document.createElement('div');body.className='product-body';
    const title=document.createElement('h3');title.textContent=project.title||'Untitled project';body.appendChild(title);
    const desc=document.createElement('p');desc.className='muted';desc.textContent=project.description||'';body.appendChild(desc);
-   if(project.project_url){const link=document.createElement('a');link.className='btn primary';link.href=project.project_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='VIEW PROJECT ↗';body.appendChild(link);}
+   if(project.project_url){const link=document.createElement('a');link.className='btn primary';link.href=project.project_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='VIEW PROJECT ↗';link.addEventListener('click',e=>e.stopPropagation());body.appendChild(link);}
    card.appendChild(body);grid.appendChild(card);
   });
   status.textContent='● DATABASE CONNECTED';
@@ -83,60 +82,50 @@ async function loadPublishedProjects(){
 document.addEventListener('DOMContentLoaded',loadPublishedProjects);
 </script>
 <script>
-let products=[];
-let cart=[];
+let products=[];let cart=[];
 const peso=n=>"₱"+Number(n||0).toLocaleString("en-PH");
 function renderProducts(){
- const grid=document.getElementById("productGrid");
- grid.replaceChildren();
+ const grid=document.getElementById("productGrid");grid.replaceChildren();
  if(!products.length){grid.innerHTML='<p class="muted">No published gadgets are available yet. Add a gadget in your admin dashboard, mark it Published and Available, then it will appear here.</p>';return;}
  products.forEach(p=>{
-  const card=document.createElement('article');card.className='product';
+  const card=document.createElement('article');card.className='product detail-card';card.tabIndex=0;card.setAttribute('role','link');card.setAttribute('aria-label','Open product: '+p.name);
+  const openTech=()=>{window.location.href='tech-detail.html?id='+encodeURIComponent(p.id);};
+  card.addEventListener('click',openTech);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTech();}});
   if(p.image_url){const img=document.createElement('img');img.src=p.image_url;img.alt=p.name;img.loading='lazy';img.style='width:100%;height:155px;object-fit:cover;background:#061009';card.appendChild(img);}
-  else {const art=document.createElement('div');art.className='product-art';art.textContent='▣';card.appendChild(art);}
+  else{const art=document.createElement('div');art.className='product-art';art.textContent='▣';card.appendChild(art);}
   const body=document.createElement('div');body.className='product-body';
   const title=document.createElement('h3');title.textContent=p.name;body.appendChild(title);
   const desc=document.createElement('p');desc.className='muted';desc.textContent=p.desc;body.appendChild(desc);
   const foot=document.createElement('div');foot.className='product-foot';
   const price=document.createElement('span');price.className='price';price.textContent=peso(p.price);foot.appendChild(price);
-  const add=document.createElement('button');add.className='btn primary';add.textContent='Add to cart';add.addEventListener('click',()=>addToCart(p.id));foot.appendChild(add);
+  const add=document.createElement('button');add.className='btn primary';add.textContent='Add to cart';add.addEventListener('click',e=>{e.stopPropagation();addToCart(p.id);});foot.appendChild(add);
   body.appendChild(foot);card.appendChild(body);grid.appendChild(card);
  });
 }
 async function loadPublishedGadgets(){
  const status=document.getElementById('gadgetStatus');
  try{
-  if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY || window.SUPABASE_URL.includes('PASTE_') || window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) throw new Error('Supabase configuration is missing.');
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY||window.SUPABASE_URL.includes('PASTE_')||window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_'))throw new Error('Supabase configuration is missing.');
   const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
   const {data,error}=await client.from('gadgets').select('id,title,description,price,image_url,available,published,created_at').eq('published',true).eq('available',true).order('created_at',{ascending:false});
-  if(error) throw error;
+  if(error)throw error;
   products=(data||[]).map(g=>({id:g.id,name:g.title||'Untitled gadget',desc:g.description||'',price:Number(g.price)||0,image_url:g.image_url||''}));
-  renderProducts();
-  status.textContent='● DATABASE CONNECTED';
- }catch(err){
-  console.error('Gadget loading error:',err);
-  status.textContent='● CONNECTION ERROR';
-  document.getElementById('productGrid').innerHTML='<p class="muted">Gadgets could not be loaded. Check the Supabase configuration, gadgets table permissions, and browser console.</p>';
- }
+  renderProducts();status.textContent='● DATABASE CONNECTED';
+ }catch(err){console.error('Gadget loading error:',err);status.textContent='● CONNECTION ERROR';document.getElementById('productGrid').innerHTML='<p class="muted">Gadgets could not be loaded. Check the Supabase configuration, gadgets table permissions, and browser console.</p>';}
 }
 document.addEventListener('DOMContentLoaded',loadPublishedGadgets);
 async function loadPublishedArticles(){
- const grid=document.getElementById('articleGrid');
- const status=document.getElementById('articleStatus');
+ const grid=document.getElementById('articleGrid'),status=document.getElementById('articleStatus');
  try{
-  if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY || window.SUPABASE_URL.includes('PASTE_') || window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_')) throw new Error('Supabase configuration is missing.');
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY||window.SUPABASE_URL.includes('PASTE_')||window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_'))throw new Error('Supabase configuration is missing.');
   const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
   const {data,error}=await client.from('articles').select('id,title,content,image_url,published,created_at').eq('published',true).order('created_at',{ascending:false});
-  if(error) throw error;
-  grid.replaceChildren();
-  if(!data || data.length===0){grid.innerHTML='<p class="muted">No published articles yet. Add an article in your admin dashboard and mark it Published.</p>';status.textContent='● DATABASE CONNECTED';return;}
+  if(error)throw error;grid.replaceChildren();
+  if(!data||data.length===0){grid.innerHTML='<p class="muted">No published articles yet. Add an article in your admin dashboard and mark it Published.</p>';status.textContent='● DATABASE CONNECTED';return;}
   data.forEach(item=>{
-   const card=document.createElement('a');
-   card.className='product article-card-link';
-   card.href='article.html?id='+encodeURIComponent(item.id);
-   card.setAttribute('aria-label','Read article: '+(item.title||'Untitled article'));
+   const card=document.createElement('a');card.className='product article-card-link';card.href='article.html?id='+encodeURIComponent(item.id);card.setAttribute('aria-label','Read article: '+(item.title||'Untitled article'));
    if(item.image_url){const img=document.createElement('img');img.src=item.image_url;img.alt=item.title||'Article image';img.loading='lazy';img.style='width:100%;height:155px;object-fit:cover;background:#061009';card.appendChild(img);}
-   else {const art=document.createElement('div');art.className='product-art';art.textContent='▤';card.appendChild(art);}
+   else{const art=document.createElement('div');art.className='product-art';art.textContent='▤';card.appendChild(art);}
    const body=document.createElement('div');body.className='product-body';
    const title=document.createElement('h3');title.textContent=item.title||'Untitled article';body.appendChild(title);
    if(item.created_at){const date=document.createElement('p');date.className='muted';date.style.fontSize='12px';date.textContent=new Date(item.created_at).toLocaleDateString();body.appendChild(date);}
@@ -148,7 +137,7 @@ async function loadPublishedArticles(){
  }catch(err){console.error('Article loading error:',err);grid.innerHTML='<p class="muted">Articles could not be loaded. Check the Supabase configuration, articles table permissions, and browser console.</p>';status.textContent='● CONNECTION ERROR';}
 }
 document.addEventListener('DOMContentLoaded',loadPublishedArticles);
-function addToCart(id){let p=products.find(x=>x.id===id),line=cart.find(x=>x.id===id);if(line)line.qty++;else cart.push({...p,qty:1});renderCart()}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const line=cart.find(x=>x.id===id);if(line)line.qty++;else cart.push({...p,qty:1});renderCart();}
 function renderCart(){
  const count=document.getElementById("cartCount"),items=document.getElementById("cartItems");
  count.textContent=cart.reduce((s,x)=>s+x.qty,0);items.replaceChildren();
@@ -156,16 +145,31 @@ function renderCart(){
  cart.forEach(x=>{const line=document.createElement('div');line.className='cartline';const info=document.createElement('span');info.textContent=x.name+' — '+peso(x.price)+' × '+x.qty;const controls=document.createElement('span');[-1,1].forEach(delta=>{const b=document.createElement('button');b.className='btn';b.textContent=delta<0?'−':'+';b.addEventListener('click',()=>changeQty(x.id,delta));controls.appendChild(b);});line.append(info,controls);items.appendChild(line);});
  document.getElementById("cartTotal").textContent=peso(cart.reduce((s,x)=>s+x.price*x.qty,0));
 }
-function changeQty(id,n){let x=cart.find(x=>x.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}renderCart()}
-function openCart(){document.getElementById("cartDrawer").classList.add("open")}function closeCart(){document.getElementById("cartDrawer").classList.remove("open")}
-function checkout(){alert("Demo checkout only. A payment gateway and secure order backend must be configured before going live.")}
-function openModal(id){document.getElementById(id).classList.add("open")}function closeModal(id){document.getElementById(id).classList.remove("open")}
-function toggleChat(){document.getElementById("chatbox").classList.toggle("open")}
-function sendChat(){let i=document.getElementById("chatText"),v=i.value.trim();if(!v)return;let m=document.getElementById("messages");m.innerHTML+=`<div class="msg user">${escapeHtml(v)}</div>`;let reply=/price|cost|how much/i.test(v)?"Check the Featured Tech section for sample gear and project listings.":/contact|email|message/i.test(v)?"Use the Contact Us form and the store team can follow up once it is connected.":/product|item|sell/i.test(v)?"Browse the Featured Tech section for sample cyberdeck, ESP32, and security-lab listings.":"I'm currently a demo assistant. Live AI requires a securely configured server-side AI connection.";m.innerHTML+=`<div class="msg">${reply}</div>`;m.scrollTop=m.scrollHeight;i.value=""}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function changeQty(id,n){const x=cart.find(x=>x.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);}renderCart();}
+function openCart(){document.getElementById("cartDrawer").classList.add("open");}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");}
+function openModal(id){document.getElementById(id).classList.add("open");}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+function toggleChat(){document.getElementById("chatbox").classList.toggle("open");}
+function sendChat(){const i=document.getElementById("chatText"),v=i.value.trim();if(!v)return;const m=document.getElementById("messages");m.innerHTML+=`<div class="msg user">${escapeHtml(v)}</div>`;const reply=/price|cost|how much/i.test(v)?"Check the Featured Tech section for sample gear and project listings.":/contact|email|message/i.test(v)?"Use the Contact Us form and the store team can follow up once it is connected.":/product|item|sell/i.test(v)?"Browse the Featured Tech section for sample cyberdeck, ESP32, and security-lab listings.":"I'm currently a demo assistant. Live AI requires a securely configured server-side AI connection.";m.innerHTML+=`<div class="msg">${reply}</div>`;m.scrollTop=m.scrollHeight;i.value="";}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("contactForm").addEventListener("submit",async e=>{e.preventDefault();const status=document.getElementById("contactStatus");status.textContent="Sending message…";try{const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);const {error}=await client.from("contact_messages").insert({name:document.getElementById("contactName").value.trim(),email:document.getElementById("contactEmail").value.trim(),message:document.getElementById("contactMessage").value.trim()});if(error)throw error;status.textContent="Message sent. Thank you!";e.target.reset();}catch(err){console.error(err);status.textContent="Could not send. Please email please2meechoo@protonmail.com instead.";}});
-async function checkout(){if(!cart.length){alert("Your cart is empty.");return;}closeCart();document.getElementById("orderTotal").textContent="Estimated total: "+peso(cart.reduce((s,x)=>s+x.price*x.qty,0))+" (final total is calculated from current store prices).";document.getElementById("orderStatus").textContent="";openModal("checkoutModal");}
-document.getElementById("orderForm").addEventListener("submit",async e=>{e.preventDefault();const status=document.getElementById("orderStatus");if(!cart.length){status.textContent="Your cart is empty.";return;}status.textContent="Submitting order…";try{const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);const items=cart.map(x=>({id:String(x.id),quantity:x.qty}));const {data,error}=await client.rpc("submit_gcash_order",{p_customer_name:document.getElementById("orderName").value.trim(),p_customer_email:document.getElementById("orderEmail").value.trim(),p_delivery_address:document.getElementById("orderAddress").value.trim(),p_gcash_reference:document.getElementById("gcashReference").value.trim(),p_items:items});if(error)throw error;status.textContent="Order submitted. Payment is pending manual verification. Keep your GCash receipt.";cart=[];renderCart();e.target.reset();}catch(err){console.error(err);status.textContent="Order could not be submitted: "+(err.message||"please contact please2meechoo@protonmail.com");}});
+
+async function checkout(){
+ if(!cart.length){alert("Your cart is empty.");return;}
+ closeCart();
+ document.getElementById("orderTotal").textContent="Estimated total: "+peso(cart.reduce((s,x)=>s+x.price*x.qty,0))+" (final total is calculated from current store prices).";
+ document.getElementById("orderStatus").textContent="";openModal("checkoutModal");
+}
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();const status=document.getElementById("orderStatus");if(!cart.length){status.textContent="Your cart is empty.";return;}status.textContent="Submitting order…";
+ try{
+  const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+  const items=cart.map(x=>({id:String(x.id),quantity:x.qty}));
+  const {error}=await client.rpc("submit_gcash_order",{p_customer_name:document.getElementById("orderName").value.trim(),p_customer_email:document.getElementById("orderEmail").value.trim(),p_delivery_address:document.getElementById("orderAddress").value.trim(),p_gcash_reference:document.getElementById("gcashReference").value.trim(),p_items:items});
+  if(error)throw error;status.textContent="Order submitted. Payment is pending manual verification. Keep your GCash receipt.";cart=[];renderCart();e.target.reset();
+ }catch(err){console.error(err);status.textContent="Order could not be submitted: "+(err.message||"please contact please2meechoo@protonmail.com");}
+});
 document.getElementById("year").textContent=new Date().getFullYear();renderProducts();renderCart();
 </script>
 </body></html>

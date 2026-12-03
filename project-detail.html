@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020704"><meta name="author" content="Toper Cruz">
+<title>Project | please2meechoo</title>
+<style>
+:root{--bg:#020704;--line:#174326;--cyan:#39ff75;--text:#dcffe5;--muted:#83a991}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#092512 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+a{color:var(--cyan);text-decoration:none}.wrap{width:min(900px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);padding:18px 0}.brand{font-weight:900;letter-spacing:3px;color:var(--text)}
+main{padding:34px 0 70px}.back{display:inline-block;border:1px solid #28643a;background:#07180c;padding:9px 13px;margin-bottom:25px}
+.panel{background:linear-gradient(145deg,#08170d,#040a06);border:1px solid var(--line);padding:clamp(18px,4vw,36px);border-radius:5px;box-shadow:0 0 28px #39ff7510}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:800}h1{font-size:clamp(28px,6vw,48px);line-height:1.15;margin:12px 0}
+.status,.date{color:var(--muted);font-size:13px}#detailImage{display:none;width:100%;max-height:520px;object-fit:contain;margin:22px 0;border:1px solid var(--line);background:#020704}
+#detailDescription{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:24px;font-size:16px}
+.btn{display:inline-block;border:1px solid #39ff75;background:#0b2914;color:#aaffbd;padding:10px 15px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+</head>
+<body><header><div class="wrap"><a class="brand" href="index.html">◆ please2meechoo</a></div></header>
+<main class="wrap"><a class="back" href="index.html#projects">← BACK TO PROJECTS</a>
+<article class="panel" aria-live="polite"><div class="eyebrow">// PROJECT FILE</div><p id="detailStatus" class="status">Loading project…</p><h1 id="detailTitle">Loading…</h1><p id="detailDate" class="date"></p><img id="detailImage" alt=""><div id="detailDescription"></div><a id="projectLink" class="btn" hidden target="_blank" rel="noopener noreferrer">OPEN PROJECT ↗</a></article></main>
+<footer><div class="wrap">© <span id="year"></span> Toper Cruz. All rights reserved.</div></footer>
+<script>
+(async()=>{const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();const id=new URLSearchParams(location.search).get('id');if(!id){$('detailTitle').textContent='Project not found';$('detailStatus').textContent='No project was selected.';return;}try{if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY||window.SUPABASE_URL.includes('PASTE_')||window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_'))throw new Error('Database connection is not configured.');const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);const {data,error}=await client.from('projects').select('id,title,description,image_url,project_url,created_at,published').eq('id',id).eq('published',true).single();if(error)throw error;if(!data)throw new Error('This project is unavailable or unpublished.');$('detailTitle').textContent=data.title||'Untitled project';document.title=$('detailTitle').textContent+' | please2meechoo';$('detailDescription').textContent=data.description||'';if(data.created_at)$('detailDate').textContent=new Date(data.created_at).toLocaleDateString();if(data.image_url){$('detailImage').src=data.image_url;$('detailImage').alt=data.title||'Project image';$('detailImage').style.display='block';}if(data.project_url){const link=$('projectLink');link.href=data.project_url;link.hidden=false;}$('detailStatus').textContent='● PROJECT LOADED';}catch(e){console.error(e);$('detailTitle').textContent='Project unavailable';$('detailStatus').textContent=e.message||'Could not load project.';$('detailDescription').textContent='This project may have been unpublished or database permissions may need checking.';}})();
+</script></body></html>
